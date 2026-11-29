@@ -1,4 +1,6 @@
-﻿using System;
+﻿using AirlineSYS.Services;
+using AirlineSYS.Strategies;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,7 +9,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using AirlineSYS.Services;
 
 namespace AirlineSYS
 {
@@ -22,6 +23,7 @@ namespace AirlineSYS
         private string numBaggage;
 
         private readonly BookingFacade bookingFacade = new BookingFacade();
+        private readonly BookingValidationContext bookingValidationContext = new BookingValidationContext(new CreateBookingValidationStrategy());
 
         public frmBookingPersonalDetails(string flightNumber, string deptAirport, string arrAirport, DateTime flightDate, string flightTime, string estArrTime,string numBaggage)
         {
@@ -111,7 +113,18 @@ namespace AirlineSYS
             string bookingEircode = txtBookingEircode.Text.ToUpper();
 
 
-            if (!ValidateBookingPersonalDetails.ValidateBookingField(txtForeName.Text, txtSurname.Text, dtpBookingDOB.Value, txtBookingEmail.Text, txtBookingPhone.Text, txtBookingEircode.Text, paymentAmountText, paymentAmount, flightPriceText))
+            BookingValidationData bookingValidationData = new BookingValidationData();
+            bookingValidationData.Forename = txtForeName.Text;
+            bookingValidationData.Surname = txtSurname.Text;
+            bookingValidationData.DateOfBirth = dtpBookingDOB.Value;
+            bookingValidationData.Email = txtBookingEmail.Text;
+            bookingValidationData.Phone = txtBookingPhone.Text;
+            bookingValidationData.Eircode = txtBookingEircode.Text;
+            bookingValidationData.PaymentAmountText = paymentAmountText;
+            bookingValidationData.RoutePrice = paymentAmount;
+            bookingValidationData.FlightPriceText = flightPriceText;
+
+            if (!bookingValidationContext.Validate(bookingValidationData))
             {
                 return;
             }

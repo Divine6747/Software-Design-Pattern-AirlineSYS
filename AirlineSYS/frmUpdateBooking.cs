@@ -10,6 +10,8 @@ using System.Windows.Forms;
 using AirlineSYS.Services;
 using Oracle.ManagedDataAccess.Client;
 
+using AirlineSYS.Strategies;
+
 namespace AirlineSYS
 {
     public partial class frmUpdateBooking : Form
@@ -17,6 +19,7 @@ namespace AirlineSYS
         frmAirlineMainMenu parent;
         private DateTime originalFlightDate;
         private readonly IBookingService bookingService;
+        private readonly BookingValidationContext bookingValidationContext = new BookingValidationContext(new UpdateBookingValidationStrategy());
 
         public frmUpdateBooking()
         {
@@ -113,7 +116,16 @@ namespace AirlineSYS
         {
             int passengerID = Convert.ToInt32(lblUpdatePassengerID.Text);
 
-            if (!ValidateUpdatedBookingPersonalDetails.ValidatePersonalDetails(txtUpdateForeName.Text, txtUpdateSurname.Text, dtpDOBUpdate.Value, txtUpdateBookingEmail.Text, txtUpdateBooingPhone.Text, txtUpdateEircode.Text) || !ValidateUpdatedBookingPersonalDetails.ValidateNumBaggage(Convert.ToInt32(nudNumBaggage.Value)))
+            BookingValidationData bookingValidationData = new BookingValidationData();
+            bookingValidationData.Forename = txtUpdateForeName.Text;
+            bookingValidationData.Surname = txtUpdateSurname.Text;
+            bookingValidationData.DateOfBirth = dtpDOBUpdate.Value;
+            bookingValidationData.Email = txtUpdateBookingEmail.Text;
+            bookingValidationData.Phone = txtUpdateBooingPhone.Text;
+            bookingValidationData.Eircode = txtUpdateEircode.Text;
+            bookingValidationData.NumBaggage = Convert.ToInt32(nudNumBaggage.Value);
+
+            if (!bookingValidationContext.Validate(bookingValidationData))
             {
                 return;
             }

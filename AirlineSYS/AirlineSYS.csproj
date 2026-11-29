@@ -214,6 +214,11 @@
     <Compile Include="Services\BookingPreparationService.cs" />
     <Compile Include="Services\IBookingPreparationService.cs" />
     <Compile Include="Services\IBookingService.cs" />
+    <Compile Include="Strategies\BookingValidationContext.cs" />
+    <Compile Include="Strategies\BookingValidationData.cs" />
+    <Compile Include="Strategies\CreateBookingValidationStrategy.cs" />
+    <Compile Include="Strategies\IBookingValidationStrategy.cs" />
+    <Compile Include="Strategies\UpdateBookingValidationStrategy.cs" />
     <Compile Include="ValidateOperator.cs" />
     <Compile Include="ValidateRoute.cs" />
     <Compile Include="ValidateUpateFlightValidation.cs" />
