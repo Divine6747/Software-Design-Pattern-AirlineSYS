@@ -95,6 +95,9 @@
   <ItemGroup>
     <Compile Include="Airport.cs" />
     <Compile Include="Booking.cs" />
+    <Compile Include="Factoties\ReportFactory.cs" />
+    <Compile Include="Factoties\RevenueReportFactory.cs" />
+    <Compile Include="Factoties\RouteReportFactory.cs" />
     <Compile Include="Flight.cs" />
     <Compile Include="FlightTimes.cs" />
     <Compile Include="frmBookingPersonalDetails.cs">

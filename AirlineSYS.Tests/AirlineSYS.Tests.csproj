@@ -31,6 +31,7 @@
     <Reference Include="Oracle.ManagedDataAccess">
       <HintPath>..\AirlineSYS\bin\Debug\Oracle.ManagedDataAccess.dll</HintPath>
     </Reference>
+    <Reference Include="System.Windows.Forms" />
   </ItemGroup>
 
   <ItemGroup>

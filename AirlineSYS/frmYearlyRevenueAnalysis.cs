@@ -25,6 +25,7 @@ namespace AirlineSYS
         public frmYearlyRevenueAnalysis(frmAirlineMainMenu parent)
         {
             InitializeComponent();
+            this.StartPosition = FormStartPosition.CenterScreen;
             this.parent = parent;
         }
 

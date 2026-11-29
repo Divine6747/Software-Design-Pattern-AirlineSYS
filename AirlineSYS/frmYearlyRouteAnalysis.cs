@@ -23,13 +23,22 @@ namespace AirlineSYS
         public frmYearlyRouteAnalysis(frmAirlineMainMenu parent)
         {
             InitializeComponent();
+            this.StartPosition = FormStartPosition.CenterScreen;
             this.parent = parent;
         }
         private void munBack_Click(object sender, EventArgs e)
         {
+            if (parent != null && !parent.IsDisposed)
+            {
+                parent.Show();
+            }
+            else
+            {
+                frmAirlineMainMenu frmAirlineMainMenu = new frmAirlineMainMenu();
+                frmAirlineMainMenu.Show();
+            }
+
             this.Close();
-            frmAirlineMainMenu frmAirlineMainMenu = new frmAirlineMainMenu();
-            frmAirlineMainMenu.Show();
         }
 
         private void btnYearlyFlightAnalysisSearch_Click_1(object sender, EventArgs e)
