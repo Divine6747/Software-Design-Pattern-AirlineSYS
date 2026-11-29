@@ -208,7 +208,11 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\BookingFacade.cs" />
+    <Compile Include="Services\BookingPreparation.cs" />
     <Compile Include="Services\BookingService.cs" />
+    <Compile Include="Services\BookingPreparationService.cs" />
+    <Compile Include="Services\IBookingPreparationService.cs" />
     <Compile Include="Services\IBookingService.cs" />
     <Compile Include="ValidateOperator.cs" />
     <Compile Include="ValidateRoute.cs" />

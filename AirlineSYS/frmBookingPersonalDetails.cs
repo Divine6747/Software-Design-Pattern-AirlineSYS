@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using AirlineSYS.Services;
 
 namespace AirlineSYS
 {
@@ -19,6 +20,9 @@ namespace AirlineSYS
         private string flightTime;
         private string estArrTime;
         private string numBaggage;
+
+        private readonly BookingFacade bookingFacade = new BookingFacade();
+
         public frmBookingPersonalDetails(string flightNumber, string deptAirport, string arrAirport, DateTime flightDate, string flightTime, string estArrTime,string numBaggage)
         {
             InitializeComponent();
@@ -52,8 +56,7 @@ namespace AirlineSYS
             {
                 string dept = lblDeptAirportDetail.Text.ToString();
                 string arr = lblArrAirportDetail.Text.ToString();
-                Route checkRoutExist = new Route();
-                int routeID = checkRoutExist.getRouteID(dept, arr);
+                int routeID = bookingFacade.GetRouteID(dept, arr);
 
                 if (routeID != -1)
                 {
@@ -83,23 +86,25 @@ namespace AirlineSYS
         }
         private void frmBookingPersonalDetails_Load(object sender, EventArgs e)
         {
-            lblPassengerIdDetail.Text = Passenger.getNextPassengerID().ToString();
-            if (lblDeptAirportDetail != null && lblArrAirportDetail != null)
-            {
-                string deptAirport = lblDeptAirportDetail.Text;
-                string arrAirport = lblArrAirportDetail.Text;
-                lblBookingFlightPriceDetail.Text = "€" + Passenger.getRoutePrice(deptAirport, arrAirport);
-            } 
+            string deptAirport = lblDeptAirportDetail.Text;
+            string arrAirport = lblArrAirportDetail.Text;
+            string flightNumber = lblFlightNumberDetail.Text;
             int routeID = Convert.ToInt32(lblBookingRouteIDDetail.Text);
-            string flightNumber = Convert.ToString(lblFlightNumberDetail.Text);
-            lblBookingIdDetail.Text = Booking.getNextBookingID().ToString();
-            lblFlightSeatNumberDetail.Text = Booking.getNextSeatNumber(flightNumber,routeID).ToString();
+
+            BookingPreparation bookingPreparation = bookingFacade.PrepareBooking(deptAirport, arrAirport, flightNumber, routeID);
+
+            lblPassengerIdDetail.Text = bookingPreparation.PassengerID.ToString();
+            lblBookingFlightPriceDetail.Text = "€" + bookingPreparation.RoutePrice;
+            lblBookingIdDetail.Text = bookingPreparation.BookingID.ToString();
+            lblFlightSeatNumberDetail.Text = bookingPreparation.SeatNumber.ToString();
         }
         private void btnFlightBookingConfirm_Click(object sender, EventArgs e)
         {
             string deptAirport = lblDeptAirportDetail.Text;
             string arrAirport = lblArrAirportDetail.Text;
-            decimal paymentAmount = Passenger.getRoutePrice(deptAirport, arrAirport);
+
+            decimal paymentAmount = bookingFacade.GetRoutePrice(deptAirport, arrAirport);
+
             string flightPriceText = lblBookingFlightPriceDetail.Text;
 
             string paymentAmountText = txtPayBookingFlightPrice.Text;
